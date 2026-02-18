@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageCraft — Profi weboldalak kisvállalkozásoknak, 7 nap alatt</title>
+    <meta name="description" content="Profi, modern landing page kisvállalkozásoknak 7 munkanap alatt. Mobilbarát, SEO-optimalizált weboldalak, amelyek valóban hoznak ügyfeleket.">
+    <meta property="og:title" content="PageCraft — Profi weboldalak kisvállalkozásoknak">
+    <meta property="og:description" content="Modern landing page 7 nap alatt — hogy az ügyfeleid téged válasszanak, ne a konkurenciát.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ======================================================
+           CSS CUSTOM PROPERTIES
+           ====================================================== */
+        :root {
+            --bg: #0F0F0F;
+            --bg-elevated: #171717;
+            --bg-card: #1A1A1A;
+            --bg-card-hover: #222222;
+            --border: rgba(255,255,255,0.08);
+            --border-light: rgba(255,255,255,0.12);
+            --blue: #2563EB;
+            --blue-light: #3B82F6;
+            --blue-glow: rgba(37,99,235,0.25);
+            --blue-subtle: rgba(37,99,235,0.08);
+            --mint: #10B981;
+            --mint-glow: rgba(16,185,129,0.2);
+            --mint-subtle: rgba(16,185,129,0.08);
+            --white: #FFFFFF;
+            --white-90: rgba(255,255,255,0.9);
+            --white-70: rgba(255,255,255,0.7);
+            --white-50: rgba(255,255,255,0.5);
+            --white-30: rgba(255,255,255,0.3);
+            --white-15: rgba(255,255,255,0.15);
+            --white-08: rgba(255,255,255,0.08);
+            --white-04: rgba(255,255,255,0.04);
+            --font-heading: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-pill: 100px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+            --shadow-blue: 0 4px 20px rgba(37,99,235,0.3);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-w: 1200px;
+        }
+
+        /* ======================================================
+           RESET & BASE
+           ====================================================== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--blue) var(--bg); }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; display: block; }
+        button { cursor: pointer; border: none; font-family: inherit; }
+        input, select, textarea {
+            font-family: inherit; font-size: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            padding: 0.875rem 1rem;
+            transition: var(--transition);
+            width: 100%;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-glow);
+        }
+        input::placeholder, textarea::placeholder { color: var(--white-30); }
+        ::selection { background: var(--blue); color: var(--white); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+        /* ======================================================
+           UTILITIES
+           ====================================================== */
+        .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+        .section-padding { padding: 6rem 0; }
+        .section-label {
+            display: inline-block;
+            font-family: var(--font-heading);
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--blue-light);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        .section-subtitle {
+            color: var(--white-50);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: var(--blue);
+            color: var(--white); padding: 0.8rem 1.75rem;
+            border-radius: var(--radius-pill);
+            font-weight: 600; font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-blue);
+        }
+        .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 6px 25px rgba(37,99,235,0.4); }
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--white-15);
+            padding: 0.8rem 1.75rem;
+            border-radius: var(--radius-pill);
+            font-weight: 600; font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .btn-ghost:hover { border-color: var(--white-50); background: var(--white-08); }
+
+        /* ======================================================
+           ANIMATIONS
+           ====================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+
+        /* ======================================================
+           NAVIGATION
+           ====================================================== */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            height: 68px; display: flex; align-items: center;
+            transition: var(--transition);
+            background: transparent;
+        }
+        header.scrolled {
+            background: rgba(15,15,15,0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem;
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-family: var(--font-heading);
+            font-size: 1.35rem; font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .nav-logo svg { width: 24px; height: 24px; }
+        .nav-logo .craft { color: var(--blue-light); }
+        .nav-links {
+            display: flex; gap: 2rem; align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.85rem; font-weight: 500;
+            color: var(--white-50);
+            position: relative;
+            padding: 0.25rem 0;
+        }
+        .nav-links a.active, .nav-links a:hover { color: var(--white); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0;
+            width: 0; height: 2px; background: var(--blue);
+            transition: var(--transition); border-radius: 1px;
+        }
+        .nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--blue); color: var(--white);
+            padding: 0.55rem 1.25rem; border-radius: var(--radius-pill);
+            font-size: 0.85rem; font-weight: 600;
+            transition: var(--transition);
+        }
+        .nav-cta:hover { background: var(--blue-light); box-shadow: var(--shadow-blue); }
+        .hamburger {
+            display: none;
+            flex-direction: column; gap: 5px;
+            background: none; padding: 0.5rem;
+        }
+        .hamburger span {
+            width: 22px; height: 2px; background: var(--white);
+            transition: var(--transition); border-radius: 1px;
+        }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-nav {
+            display: none;
+            position: fixed; top: 68px; left: 0; right: 0;
+            background: rgba(15,15,15,0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem;
+            flex-direction: column; gap: 0.25rem;
+            transform: translateY(-10px); opacity: 0;
+            transition: var(--transition);
+        }
+        .mobile-nav.open { display: flex; transform: translateY(0); opacity: 1; }
+        .mobile-nav a {
+            display: block; padding: 0.75rem 1rem;
+            font-size: 1rem; color: var(--white-70);
+            border-radius: var(--radius-sm);
+        }
+        .mobile-nav a:hover { background: var(--white-04); color: var(--white); }
+
+        /* ======================================================
+           HERO
+           ====================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh; display: flex; align-items: center;
+            overflow: hidden;
+            padding-top: 68px;
+        }
+        .hero-gradient {
+            position: absolute; inset: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 30%, rgba(37,99,235,0.12), transparent),
+                radial-gradient(ellipse 60% 50% at 80% 60%, rgba(16,185,129,0.08), transparent),
+                radial-gradient(ellipse 50% 40% at 50% 80%, rgba(37,99,235,0.06), transparent);
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+        }
+        .hero-grid-bg {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(var(--white-04) 1px, transparent 1px),
+                linear-gradient(90deg, var(--white-04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 20%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 20%, transparent 70%);
+        }
+        .hero-inner {
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+        .hero-text { max-width: 580px; }
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--blue-light), var(--mint));
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-sub {
+            font-size: 1.15rem; color: var(--white-70);
+            line-height: 1.7; margin-bottom: 2rem;
+        }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .hero-trust {
+            display: flex; flex-wrap: wrap; gap: 1.25rem;
+        }
+        .hero-trust span {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.8rem; color: var(--white-50);
+        }
+        .hero-trust .check {
+            color: var(--mint); font-weight: 700; font-size: 0.9rem;
+        }
+
+        /* Browser mockup */
+        .hero-mockup {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        .mockup-browser {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .mockup-topbar {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+        }
+        .mockup-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+        }
+        .mockup-dot.r { background: #FF5F57; }
+        .mockup-dot.y { background: #FFBD2E; }
+        .mockup-dot.g { background: #28CA41; }
+        .mockup-url {
+            flex: 1; margin-left: 0.5rem;
+            background: var(--bg); border-radius: var(--radius-sm);
+            padding: 0.35rem 0.75rem; font-size: 0.7rem; color: var(--white-30);
+        }
+        .mockup-content { padding: 1.5rem; }
+        .mockup-hero-block {
+            height: 100px;
+            background: linear-gradient(135deg, var(--blue-subtle), var(--mint-subtle));
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .mockup-hero-block .fake-title {
+            width: 60%; height: 14px; background: var(--white-15);
+            border-radius: 4px;
+        }
+        .mockup-lines { display: flex; flex-direction: column; gap: 0.5rem; }
+        .mockup-line {
+            height: 8px; border-radius: 4px;
+            background: var(--white-08);
+        }
+        .mockup-line.w80 { width: 80%; }
+        .mockup-line.w65 { width: 65%; }
+        .mockup-line.w90 { width: 90%; }
+        .mockup-cards {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem; margin-top: 1rem;
+        }
+        .mockup-minicard {
+            height: 50px; border-radius: var(--radius-sm);
+            background: var(--white-04);
+            border: 1px solid var(--border);
+        }
+        .mockup-btn-row {
+            margin-top: 1rem; display: flex; gap: 0.5rem;
+        }
+        .mockup-btn {
+            height: 28px; border-radius: var(--radius-pill);
+            flex: 1;
+        }
+        .mockup-btn.blue { background: var(--blue); opacity: 0.7; }
+        .mockup-btn.ghost { background: var(--white-08); }
+        .mockup-glow {
+            position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle, var(--blue-glow), transparent 70%);
+            top: -50px; right: -50px; pointer-events: none; z-index: -1;
+        }
+
+        /* ======================================================
+           PAIN SECTION
+           ====================================================== */
+        .pain { background: var(--bg-elevated); }
+        .pain-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .pain-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .pain-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, #EF4444, #F97316);
+            opacity: 0; transition: var(--transition);
+        }
+        .pain-card:hover { border-color: rgba(239,68,68,0.3); transform: translateY(-4px); }
+        .pain-card:hover::before { opacity: 1; }
+        .pain-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .pain-card h3 {
+            font-size: 1.05rem; margin-bottom: 0.5rem;
+            font-family: var(--font-heading);
+        }
+        .pain-card p { color: var(--white-50); font-size: 0.9rem; }
+
+        /* ======================================================
+           VALUE SECTION
+           ====================================================== */
+        .value-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .value-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .value-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(90deg, var(--mint), #34D399);
+            opacity: 0; transition: var(--transition);
+        }
+        .value-card:hover { border-color: var(--mint-glow); transform: translateY(-4px); }
+        .value-card:hover::before { opacity: 1; }
+        .value-icon {
+            width: 48px; height: 48px;
+            background: var(--mint-subtle);
+            border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1.25rem;
+        }
+        .value-card h3 {
+            font-size: 1.1rem; margin-bottom: 0.5rem;
+            font-family: var(--font-heading);
+        }
+        .value-card p { color: var(--white-50); font-size: 0.9rem; }
+
+        /* ======================================================
+           TARGET CLIENTS
+           ====================================================== */
+        .target { background: var(--bg-elevated); }
+        .target-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .target-card {
+            display: flex; align-items: flex-start; gap: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            transition: var(--transition);
+        }
+        .target-card:hover { border-color: var(--blue-glow); background: var(--bg-card-hover); transform: translateY(-2px); }
+        .target-emoji {
+            font-size: 1.75rem; flex-shrink: 0;
+            width: 44px; height: 44px;
+            background: var(--blue-subtle);
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .target-card h4 {
+            font-family: var(--font-heading);
+            font-size: 0.95rem; font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        .target-card p { font-size: 0.8rem; color: var(--white-50); }
+        .target-more {
+            text-align: center; margin-top: 2rem;
+            font-size: 0.9rem; color: var(--white-30);
+            font-style: italic;
+        }
+
+        /* ======================================================
+           HOW IT WORKS
+           ====================================================== */
+        .steps-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 2rem; position: relative;
+        }
+        .steps-grid::before {
+            content: ''; position: absolute;
+            top: 44px; left: 16%; right: 16%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blue), transparent);
+        }
+        .step {
+            text-align: center; position: relative; z-index: 1;
+        }
+        .step-num {
+            width: 56px; height: 56px; margin: 0 auto 1.5rem;
+            background: var(--bg-card);
+            border: 2px solid var(--blue);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 1.25rem; font-weight: 700;
+            color: var(--blue-light);
+            position: relative;
+        }
+        .step-num::after {
+            content: ''; position: absolute; inset: -8px;
+            border: 1px solid var(--blue-glow);
+            border-radius: 50%;
+            animation: pulse-ring 2.5s ease-out infinite;
+        }
+        .step-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .step h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .step p { color: var(--white-50); font-size: 0.9rem; max-width: 280px; margin: 0 auto; }
+
+        /* ======================================================
+           PRICING
+           ====================================================== */
+        .pricing { background: var(--bg-elevated); }
+        .pricing-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem; align-items: start;
+        }
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 2rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .price-card:hover { transform: translateY(-4px); }
+        .price-card.featured {
+            border-color: var(--blue);
+            background: linear-gradient(180deg, rgba(37,99,235,0.06), var(--bg-card));
+            box-shadow: 0 0 40px var(--blue-glow);
+            transform: scale(1.03);
+        }
+        .price-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+        .price-badge {
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: var(--blue); color: var(--white);
+            padding: 0.3rem 1rem; border-radius: var(--radius-pill);
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        .price-name {
+            font-family: var(--font-heading);
+            font-size: 1.2rem; font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .price-amount {
+            font-family: var(--font-heading);
+            font-size: 2.5rem; font-weight: 700;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.02em;
+        }
+        .price-amount .currency { font-size: 1.1rem; font-weight: 500; color: var(--white-50); }
+        .price-desc { font-size: 0.85rem; color: var(--white-50); margin-bottom: 1.5rem; }
+        .price-features {
+            list-style: none;
+            display: flex; flex-direction: column; gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+        .price-features li {
+            display: flex; align-items: flex-start; gap: 0.6rem;
+            font-size: 0.88rem; color: var(--white-70);
+        }
+        .price-features .check-icon { color: var(--mint); flex-shrink: 0; margin-top: 0.15rem; }
+        .price-card .btn-primary { width: 100%; justify-content: center; }
+        .price-card .btn-ghost { width: 100%; justify-content: center; }
+
+        /* ======================================================
+           TESTIMONIALS
+           ====================================================== */
+        .testimonials-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .testi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+        .testi-card:hover { border-color: var(--border-light); transform: translateY(-3px); }
+        .testi-stars { color: #FBBF24; font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+        .testi-quote {
+            font-size: 0.95rem; color: var(--white-90);
+            line-height: 1.7; margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        .testi-author {
+            display: flex; align-items: center; gap: 0.75rem;
+        }
+        .testi-avatar {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--blue), var(--mint));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem; color: var(--white);
+        }
+        .testi-name { font-weight: 600; font-size: 0.9rem; }
+        .testi-role { font-size: 0.8rem; color: var(--white-50); }
+
+        /* ======================================================
+           FAQ
+           ====================================================== */
+        .faq { background: var(--bg-elevated); }
+        .faq-list {
+            max-width: 750px; margin: 0 auto;
+            display: flex; flex-direction: column; gap: 0.75rem;
+        }
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover { border-color: var(--border-light); }
+        .faq-question {
+            width: 100%; background: none;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            font-size: 0.95rem; font-weight: 600;
+            color: var(--white);
+            text-align: left;
+            cursor: pointer;
+            font-family: var(--font-heading);
+        }
+        .faq-question svg {
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+            color: var(--white-30);
+        }
+        .faq-answer {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .faq-answer-inner {
+            padding: 0 1.5rem 1.25rem;
+            font-size: 0.9rem; color: var(--white-50);
+            line-height: 1.7;
+        }
+        .faq-item.open .faq-question svg { transform: rotate(180deg); }
+        .faq-item.open .faq-answer { max-height: 200px; }
+
+        /* ======================================================
+           CONTACT FORM
+           ====================================================== */
+        .contact-inner {
+            max-width: 650px; margin: 0 auto;
+        }
+        .form-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-label {
+            font-size: 0.8rem; font-weight: 500; color: var(--white-50);
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+        select option { background: var(--bg-card); color: var(--white); }
+        textarea { resize: vertical; min-height: 120px; }
+        .form-submit {
+            margin-top: 1.5rem;
+            width: 100%;
+            background: var(--blue); color: var(--white);
+            padding: 1rem; border-radius: var(--radius-md);
+            font-size: 1rem; font-weight: 700;
+            transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .form-submit:hover { background: var(--blue-light); box-shadow: var(--shadow-blue); }
+        .form-note {
+            text-align: center; margin-top: 1rem;
+            font-size: 0.8rem; color: var(--white-30);
+        }
+        .form-success {
+            display: none;
+            text-align: center; padding: 3rem 2rem;
+        }
+        .form-success.show { display: block; }
+        .form-success .success-icon {
+            width: 72px; height: 72px; margin: 0 auto 1.5rem;
+            background: var(--mint-subtle);
+            border: 2px solid var(--mint);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+        }
+        .form-success h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .form-success p { color: var(--white-50); }
+
+        /* ======================================================
+           FOOTER
+           ====================================================== */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0; text-align: center;
+        }
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem; font-weight: 700;
+            margin-bottom: 0.25rem;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .footer-logo .craft { color: var(--blue-light); }
+        .footer-tagline { font-size: 0.85rem; color: var(--white-30); margin-bottom: 1.5rem; }
+        .footer-links {
+            display: flex; justify-content: center; gap: 1.5rem;
+            flex-wrap: wrap; margin-bottom: 1.5rem;
+        }
+        .footer-links a { font-size: 0.85rem; color: var(--white-50); }
+        .footer-links a:hover { color: var(--blue-light); }
+        .footer-copy { font-size: 0.75rem; color: var(--white-30); margin-bottom: 0.5rem; }
+        .footer-heart { font-size: 0.75rem; color: var(--white-30); }
+
+        /* ======================================================
+           RESPONSIVE
+           ====================================================== */
+        @media (max-width: 1024px) {
+            .hero-inner { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { max-width: 100%; }
+            .hero-buttons { justify-content: center; }
+            .hero-trust { justify-content: center; }
+            .hero-mockup { max-width: 500px; margin: 0 auto; }
+            .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+            .price-card.featured { transform: none; }
+            .price-card.featured:hover { transform: translateY(-4px); }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .section-padding { padding: 4rem 0; }
+            .pain-grid, .value-grid, .steps-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .target-grid { grid-template-columns: 1fr; }
+            .steps-grid::before { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: auto; }
+            .hero h1 { font-size: 2.25rem; }
+            .hero-mockup { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<header id="header">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L4.09 12.63a1 1 0 00.78 1.62H11l-1 7.35a.5.5 0 00.86.43L20 11.37a1 1 0 00-.78-1.62H13l1-7.35a.5.5 0 00-.86-.43z" fill="#2563EB" stroke="#3B82F6" stroke-width="0.5"/>
+            </svg>
+            Page<span class="craft">Craft</span>
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#benefits">Elonyok</a></li>
+                <li><a href="#target">Kiknek ajanlom</a></li>
+                <li><a href="#services">Szolgaltatasok</a></li>
+                <li><a href="#pricing">Arak</a></li>
+                <li><a href="#contact">Kapcsolat</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="nav-cta">Ajanlatot kerek</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+    <a href="#benefits" class="mobile-link">Elonyok</a>
+    <a href="#target" class="mobile-link">Kiknek ajanlom</a>
+    <a href="#services" class="mobile-link">Szolgaltatasok</a>
+    <a href="#pricing" class="mobile-link">Arak</a>
+    <a href="#contact" class="mobile-link">Kapcsolat</a>
+</div>
+
+<main>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <h1 class="reveal">A weboldalad az <span class="highlight">elso benyomas.</span></h1>
+            <p class="hero-sub reveal">Profi, modern landing page 7 nap alatt — hogy az ugyfeleid teged valasszanak, ne a konkurenciat.</p>
+            <div class="hero-buttons reveal">
+                <a href="#contact" class="btn-primary">Ajanlatot kerek <span>&rarr;</span></a>
+                <a href="#testimonials" class="btn-ghost">Megnezem a peldakat</a>
+            </div>
+            <div class="hero-trust reveal">
+                <span><span class="check">&#10003;</span> 7 napos atfutas</span>
+                <span><span class="check">&#10003;</span> Mobilbarat</span>
+                <span><span class="check">&#10003;</span> SEO-optimalizalt</span>
+                <span><span class="check">&#10003;</span> Eredmeny-garancia</span>
+            </div>
+        </div>
+        <div class="hero-mockup reveal">
+            <div class="mockup-glow"></div>
+            <div class="mockup-browser">
+                <div class="mockup-topbar">
+                    <div class="mockup-dot r"></div>
+                    <div class="mockup-dot y"></div>
+                    <div class="mockup-dot g"></div>
+                    <div class="mockup-url">www.pelda-vallalkozas.hu</div>
+                </div>
+                <div class="mockup-content">
+                    <div class="mockup-hero-block">
+                        <div class="fake-title"></div>
+                    </div>
+                    <div class="mockup-lines">
+                        <div class="mockup-line w90"></div>
+                        <div class="mockup-line w80"></div>
+                        <div class="mockup-line w65"></div>
+                    </div>
+                    <div class="mockup-cards">
+                        <div class="mockup-minicard"></div>
+                        <div class="mockup-minicard"></div>
+                        <div class="mockup-minicard"></div>
+                    </div>
+                    <div class="mockup-btn-row">
+                        <div class="mockup-btn blue"></div>
+                        <div class="mockup-btn ghost"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PAIN SECTION ==================== -->
+<section class="pain section-padding" id="benefits">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">A problema</span>
+            <h2 class="section-title">Miert veszitesz ugyfeleket weboldal nelkul?</h2>
+            <p class="section-subtitle">A vilag online tortenik — es azok a vallalkozasok nyernek, akik ott vannak, ahol az ugyfelek keresnek.</p>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card reveal">
+                <div class="pain-icon">&#128269;</div>
+                <h3>Online keresnek rad</h3>
+                <p>Az ugyfeleid 87%-a keres ra a vallalkozasodra online, mielott felhiv vagy betoppan. Ha nem talalnak, a konkurenciahoz mennek.</p>
+            </div>
+            <div class="pain-card reveal">
+                <div class="pain-icon">&#128241;</div>
+                <h3>Az elso benyomas szamit</h3>
+                <p>Egy elavult vagy nem mobilbarat oldal azonnal elriasztja a latogatokat. 3 masodperced van meggyozni oket — utana tovabblepnek.</p>
+            </div>
+            <div class="pain-card reveal">
+                <div class="pain-icon">&#128184;</div>
+                <h3>A konkurencia mar online</h3>
+                <p>A vetely tarsaknak mar van modern weboldala — es el is veszi a te ugyfeleidet. Minden nap, amit kihasznalatlansag nelkul toltel, penz a kukaban.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== VALUE SECTION ==================== -->
+<section class="section-padding" id="services">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">A megoldas</span>
+            <h2 class="section-title">Egy jo weboldal a legjobb befektetes</h2>
+            <p class="section-subtitle">Nem csak egy szep oldalt kapsz — hanem egy ugyfelsz erzo gepezetet, ami 0-24 dolgozik erled.</p>
+        </div>
+        <div class="value-grid">
+            <div class="value-card reveal">
+                <div class="value-icon">&#9889;</div>
+                <h3>Gyors atfutas</h3>
+                <p>7 munkanap alatt kesz, tesztelve es eles. Nem honapokat varsz — napokat. Es kozben vegig laton, mi tortenik.</p>
+            </div>
+            <div class="value-card reveal">
+                <div class="value-icon">&#127919;</div>
+                <h3>Konverziora tervezve</h3>
+                <p>Nem csak szep, hanem ugyfeleket hoz. Minden elem arra van optimalizalva, hogy a latogato felvegye veled a kapcsolatot.</p>
+            </div>
+            <div class="value-card reveal">
+                <div class="value-icon">&#128222;</div>
+                <h3>Azonnali kapcsolat</h3>
+                <p>Ajanlatkero form, telefon gomb, Google Maps integracio — az ugyfeleid egy kattintasra vannak toled.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TARGET CLIENTS ==================== -->
+<section class="target section-padding" id="target">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Kiknek ajanlom</span>
+            <h2 class="section-title">Tokeletes megoldas, ha...</h2>
+            <p class="section-subtitle">Kisvallalkozasoknak keszitlek weboldalakat, akik komolyan gondoljak az online jelenletuk fejleszteset.</p>
+        </div>
+        <div class="target-grid">
+            <div class="target-card reveal">
+                <div class="target-emoji">&#128136;</div>
+                <div>
+                    <h4>Fodrasz, szepsegszalon</h4>
+                    <p>Foglalj idopontot online, mutasd meg a munkaidat</p>
+                </div>
+            </div>
+            <div class="target-card reveal">
+                <div class="target-emoji">&#129463;</div>
+                <div>
+                    <h4>Fogasz, orvos, terapeuta</h4>
+                    <p>Professzionalis megjelenes, bizalom elso latasra</p>
+                </div>
+            </div>
+            <div class="target-card reveal">
+                <div class="target-emoji">&#127869;</div>
+                <div>
+                    <h4>Etterem, kavezo, pekseg</h4>
+                    <p>Menu, nyitvatartas, asztalfoglalas egy helyen</p>
+                </div>
+            </div>
+            <div class="target-card reveal">
+                <div class="target-emoji">&#127947;</div>
+                <div>
+                    <h4>Szemelyi edzo, joga, fitnesz</h4>
+                    <p>Mutasd be a modszered, gyujts ugyfeleket</p>
+                </div>
+            </div>
+            <div class="target-card reveal">
+                <div class="target-emoji">&#127968;</div>
+                <div>
+                    <h4>Ingatlanugynok, felujitas</h4>
+                    <p>Referenciak, arak, gyors kapcsolatfelvetel</p>
+                </div>
+            </div>
+            <div class="target-card reveal">
+                <div class="target-emoji">&#128202;</div>
+                <div>
+                    <h4>Konyvelo, ugyved, tanacsado</h4>
+                    <p>Hitelesseg es szakertelem online</p>
+                </div>
+            </div>
+            <div class="target-card reveal">
+                <div class="target-emoji">&#128663;</div>
+                <div>
+                    <h4>Autoszerelo, szerviz</h4>
+                    <p>Elerheto seg, szolgaltatasok, velemenyek</p>
+                </div>
+            </div>
+            <div class="target-card reveal">
+                <div class="target-emoji">&#127800;</div>
+                <div>
+                    <h4>Viragbolt, ajandekbolt</h4>
+                    <p>Online jelenlelet, helyi vasarlok</p>
+                </div>
+            </div>
+        </div>
+        <p class="target-more reveal">...es meg 20+ iparagban</p>
+    </div>
+</section>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<section class="section-padding" id="how">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Folyamat</span>
+            <h2 class="section-title">Hogyan mukodik?</h2>
+            <p class="section-subtitle">Harom egyszeru lepes — es kesz a weboldalad.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step reveal">
+                <div class="step-num">1</div>
+                <div class="step-icon">&#128203;</div>
+                <h3>Egyeztetes</h3>
+                <p>Kitoltod az ajanlatkero formot, en felhivlak 24 oran belul. Megbeszeljuk, mire van szukseged.</p>
+            </div>
+            <div class="step reveal">
+                <div class="step-num">2</div>
+                <div class="step-icon">&#127912;</div>
+                <h3>Tervezes & Fejlesztes</h3>
+                <p>7 munkanap alatt elkeszul a weboldalad. Te jovahagyod, en tovabbfinomitom, amig tokeletes.</p>
+            </div>
+            <div class="step reveal">
+                <div class="step-num">3</div>
+                <div class="step-icon">&#128640;</div>
+                <h3>Elesites</h3>
+                <p>Feltoltjuk a tarhelyre es kesz — az ugyfeleid megtalalnanak online.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="pricing section-padding" id="pricing">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Arazas</span>
+            <h2 class="section-title">Atlathato arazas</h2>
+            <p class="section-subtitle">Nincsenek rejtett koltsegek. Valaszd ki a szamodra megfelelo csomagot.</p>
+        </div>
+        <div class="pricing-grid">
+            <!-- Alap -->
+            <div class="price-card reveal">
+                <div class="price-name">Alap</div>
+                <div class="price-amount">89 900 <span class="currency">Ft</span></div>
+                <div class="price-desc">Egyszeru, hatekony landing page</div>
+                <ul class="price-features">
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>1 oldalas landing page</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>100% mobilbarat design</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Kontakt form</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Alap SEO beallitasok</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>1 honap tamogatas</li>
+                </ul>
+                <a href="#contact" class="btn-ghost" style="width:100%;justify-content:center;">Ajanlatot kerek</a>
+            </div>
+            <!-- Premium (featured) -->
+            <div class="price-card featured reveal">
+                <div class="price-badge">Legnepszerubb</div>
+                <div class="price-name">Premium</div>
+                <div class="price-amount">149 900 <span class="currency">Ft</span></div>
+                <div class="price-desc">Teljes erteku, konverziora tervezett oldal</div>
+                <ul class="price-features">
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Multi-section landing page</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>SEO-optimalizalas</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Google Analytics integracio</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Blog alap</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>3 honap tamogatas</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Korlatlan modositas (1 ho)</li>
+                </ul>
+                <a href="#contact" class="btn-primary">Ajanlatot kerek <span>&rarr;</span></a>
+            </div>
+            <!-- Csomag -->
+            <div class="price-card reveal">
+                <div class="price-name">Csomag</div>
+                <div class="price-amount">229 900 <span class="currency">Ft</span></div>
+                <div class="price-desc">Teljes weboldal, minden benne van</div>
+                <ul class="price-features">
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Teljes weboldal (5 aloldal)</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Foglalasi rendszer</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Hirlevel integracio</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Teljes SEO + Analytics</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>6 honap tamogatas</li>
+                    <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Prioritasos ugyfelszolgalat</li>
+                </ul>
+                <a href="#contact" class="btn-ghost" style="width:100%;justify-content:center;">Ajanlatot kerek</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="section-padding" id="testimonials">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Velemenyek</span>
+            <h2 class="section-title">Mit mondanak az ugyfelek?</h2>
+            <p class="section-subtitle">Valodi eredmenyek, valodi vallalkozasoktol.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testi-card reveal">
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testi-quote">"3 hettel az oldal inditasa utan 40%-kal tobb online foglalasunk lett. Egyszeruen hihetetlen. Vegre latom, hogy az online jelenlelet mennyit szamit."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">KE</div>
+                    <div>
+                        <div class="testi-name">Kovacs Eva</div>
+                        <div class="testi-role">Fodrasz, Budapest</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testi-quote">"Vegre egy weboldal, ami valoban hoz ugyfeleket. A befektetes 2 honapon belul megterult. Mindenkinek ajanlom, aki komolyan gondolja."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">NP</div>
+                    <div>
+                        <div class="testi-name">Nagy Peter</div>
+                        <div class="testi-role">Szemelyi edzo, Debrecen</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p class="testi-quote">"Profi, gyors, megbizhato. Az ugyfeleim is dicsertek az oldalt. A kommunikacio vegig tokeletes volt, 7 nap alatt tenyleg kesz lett."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">HZ</div>
+                    <div>
+                        <div class="testi-name">Horvath Zsuzsa</div>
+                        <div class="testi-role">Konyvelo, Szeged</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="faq section-padding" id="faq">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">GYIK</span>
+            <h2 class="section-title">Gyakori kerdesek</h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Mennyi ideig tart az elkeszites?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">7 munkanap az egyeztetestol az elesitesig. Ez magaban foglalja a tervezest, fejlesztest, tesztelest es a veglegesites t. Surgos esetben 3-5 nap is lehetseges, felarral.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Kell nekem tarhely vagy domain?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Segitek a beallitasban es ajanlok megfizheto megoldasokat. Ha mar van tarhelyed es domained, azokat hasznaljuk. Ha nincs, a teljes beallitast elvegzem neked.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Mi van, ha modositani szeretnek?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Az elso honapban korlatlan apro modositas jar minden csomaghoz. Nagyobb atvlatozasokrol egyedileg egyeztetunk. A cel, hogy 100%-ban elegedett legyel.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Mobilon is jol nez ki az oldal?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Minden oldal 100%-ban reszponziv, mobilra optimalizalt. Tabletrol, telefonrol es asztalrol is tokeletesen mukodik. A latogatok tobbsege mobilrol erkezik — erre kiemelten figyelek.</div>
+                </div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-question" aria-expanded="false">
+                    Hogyan tudok fizetni?
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">Banki atutalas, 50% eloleg a munka megkezdesekor, 50% atadaskor. Szamlat termeszetesen kapaszs. Szukseges eseten egyedi fizetesi feltetelek is lehetsegesek.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CONTACT FORM ==================== -->
+<section class="section-padding" id="contact">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Kapcsolat</span>
+            <h2 class="section-title">Kerj ingyenes ajanlatot</h2>
+            <p class="section-subtitle">Toltsd ki az alabbi formot, es 24 oran belul felveszem veled a kapcsolatot.</p>
+        </div>
+        <div class="contact-inner">
+            <form id="contactForm" class="reveal">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Teljes neved *</label>
+                        <input type="text" id="name" name="name" placeholder="pl. Kovacs Janos" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email cim *</label>
+                        <input type="email" id="email" name="email" placeholder="pl. info@pelda.hu" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Telefonszam</label>
+                        <input type="tel" id="phone" name="phone" placeholder="pl. +36 30 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="business">Vallalkozas tipusa *</label>
+                        <select id="business" name="business" required>
+                            <option value="" disabled selected>Valassz...</option>
+                            <option value="fodrasz">Fodrasz, szepsegszalon</option>
+                            <option value="fogasz">Fogasz, orvos, terapeuta</option>
+                            <option value="etterem">Etterem, kavezo, pekseg</option>
+                            <option value="edzo">Szemelyi edzo, joga, fitnesz</option>
+                            <option value="ingatlan">Ingatlanugynok, felujitas</option>
+                            <option value="konyvelo">Konyvelo, ugyved, tanacsado</option>
+                            <option value="auto">Autoszerelo, szerviz</option>
+                            <option value="bolt">Viragbolt, ajandekbolt</option>
+                            <option value="egyeb">Egyeb</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label" for="message">Mire van szukseged?</label>
+                        <textarea id="message" name="message" placeholder="Roviden ird le, mit szeretnel... (pl. Egy modern landing page a fodraszszalonomnak, amiben online idopontfoglalas is van.)"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="form-submit">Ajanlatot kerek <span>&rarr;</span></button>
+                <p class="form-note">&#128274; Az adataid biztonsagban vannak. Soha nem adjuk tovabb.</p>
+            </form>
+            <div class="form-success" id="formSuccess">
+                <div class="success-icon">&#10003;</div>
+                <h3>Koszonjuk az erdeklodest!</h3>
+                <p>24 oran belul felveszem veled a kapcsolatot. Addig is nezz korul az oldalon!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="container">
+        <div class="footer-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L4.09 12.63a1 1 0 00.78 1.62H11l-1 7.35a.5.5 0 00.86.43L20 11.37a1 1 0 00-.78-1.62H13l1-7.35a.5.5 0 00-.86-.43z" fill="#2563EB"/>
+            </svg>
+            Page<span class="craft">Craft</span>
+        </div>
+        <p class="footer-tagline">Profi weboldalak kisvallalkozasoknak — 7 nap alatt</p>
+        <div class="footer-links">
+            <a href="#benefits">Elonyok</a>
+            <a href="#target">Kiknek ajanlom</a>
+            <a href="#services">Szolgaltatasok</a>
+            <a href="#pricing">Arak</a>
+            <a href="#contact">Kapcsolat</a>
+        </div>
+        <p class="footer-copy">&copy; 2025 PageCraft — Minden jog fenntartva</p>
+        <p class="footer-heart">Kezzel keszitve &#10084;&#65039; Magyarorszagon</p>
+    </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+(function() {
+    'use strict';
+
+    /* ---- Sticky nav ---- */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ---- Mobile menu ---- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.contains('open');
+        hamburger.classList.toggle('open');
+        if (isOpen) {
+            mobileNav.classList.remove('open');
+        } else {
+            mobileNav.style.display = 'flex';
+            requestAnimationFrame(() => mobileNav.classList.add('open'));
+        }
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('open');
+            mobileNav.classList.remove('open');
+            setTimeout(() => { mobileNav.style.display = ''; }, 300);
+        });
+    });
+
+    /* ---- Smooth scroll ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                const top = target.getBoundingClientRect().top + window.scrollY - 72;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+
+    /* ---- Active nav on scroll ---- */
+    const sections = document.querySelectorAll('section[id], .hero');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    function updateActiveNav() {
+        const scrollY = window.scrollY + 150;
+        let current = '';
+        sections.forEach(section => {
+            if (section.offsetTop <= scrollY) {
+                current = section.getAttribute('id') || '';
+            }
+        });
+        navAnchors.forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    /* ---- Reveal animations ---- */
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                const delay = entry.target.dataset.delay || 0;
+                setTimeout(() => entry.target.classList.add('visible'), delay);
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+        const siblings = el.parentElement.querySelectorAll('.reveal');
+        const index = Array.from(siblings).indexOf(el);
+        el.dataset.delay = index * 80;
+        revealObserver.observe(el);
+    });
+
+    /* ---- FAQ accordion ---- */
+    document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement;
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(openItem => {
+                openItem.classList.remove('open');
+                openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            });
+            if (!wasOpen) {
+                item.classList.add('open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    /* ---- Form handling ---- */
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = form.querySelector('#name').value.trim();
+        const email = form.querySelector('#email').value.trim();
+        const business = form.querySelector('#business').value;
+
+        if (!name || !email || !business) return;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            form.querySelector('#email').focus();
+            return;
+        }
+
+        form.style.display = 'none';
+        success.classList.add('show');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+})();
+</script>
+</body>
+</html>
